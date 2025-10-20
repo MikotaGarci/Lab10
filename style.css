@@ -1,0 +1,146 @@
+/* Основні стилі */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.wrapper {
+    display: grid;
+    gap: 3px;
+    min-height: 100vh;
+}
+
+/* Базові блоки */
+.block {
+    border: 1px solid white;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+}
+
+/* Кольори відповідно до зразка */
+.header { 
+    background-color: #5B9BD5;
+}
+
+.block1 { 
+    background-color: #70C9C5;
+}
+
+.block2 { 
+    background-color: #E97C8E;
+}
+
+.block3 { 
+    background-color: #4C9B7F;
+}
+
+.block4 { 
+    background-color: #F5C344;
+}
+
+.block5 { 
+    background-color: #7A8B99;
+}
+
+.footer { 
+    background-color: #D97540;
+}
+
+.content {
+    display: contents;
+}
+
+/* Мобільні пристрої (<500px) */
+@media (max-width: 499px) {
+    .wrapper {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "block1"
+            "block2"
+            "block3"
+            "block4"
+            "block5"
+            "footer";
+    }
+    
+    .header { grid-area: header; }
+    .block1 { grid-area: block1; }
+    .block2 { grid-area: block2; }
+    .block3 { grid-area: block3; }
+    .block4 { grid-area: block4; }
+    .block5 { grid-area: block5; }
+    .footer { grid-area: footer; }
+    
+    .block {
+        min-height: 100px;
+    }
+}
+
+/* Планшети (≥500px, <750px) */
+@media (min-width: 500px) and (max-width: 749px) {
+    .wrapper {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "header header"
+            "block1 block2"
+            "block3 block3"
+            "block4 block5"
+            "footer footer";
+    }
+    
+    .header { grid-area: header; }
+    .block1 { grid-area: block1; }
+    .block2 { grid-area: block2; }
+    .block3 { grid-area: block3; }
+    .block4 { grid-area: block4; }
+    .block5 { grid-area: block5; }
+    .footer { grid-area: footer; }
+}
+
+/* Середні екрани (≥750px, <950px) */
+@media (min-width: 750px) and (max-width: 949px) {
+    .wrapper {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas:
+            "header header header block4"
+            "block1 block2 block4 block4"
+            "block3 block3 block4 block4"
+            "block5 block5 block5 block5"
+            "footer footer footer footer";
+    }
+    
+    .header { grid-area: header; }
+    .block1 { grid-area: block1; }
+    .block2 { grid-area: block2; }
+    .block3 { grid-area: block3; }
+    .block4 { grid-area: block4; }
+    .block5 { grid-area: block5; }
+    .footer { grid-area: footer; }
+}
+
+/* Великі екрани (≥950px) */
+@media (min-width: 950px) {
+    .wrapper {
+        grid-template-columns: 1fr 1fr 1.5fr 1fr;
+        grid-template-areas:
+            "header header header block5"
+            "block1 block2 block4 block5"
+            "block3 block3 block4 block5"
+            "footer footer footer footer";
+    }
+    
+    .header { grid-area: header; }
+    .block1 { grid-area: block1; }
+    .block2 { grid-area: block2; }
+    .block3 { grid-area: block3; }
+    .block4 { grid-area: block4; }
+    .block5 { grid-area: block5; }
+    .footer { grid-area: footer; }
+}
